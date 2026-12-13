@@ -70,10 +70,34 @@ namespace TacticalGame.WinForms
             UpdateLog();
         }
 
+
         private void LoadSprites()
         {
-            string basePath = AppDomain.CurrentDomain.BaseDirectory;
+            // Получаем РЕАЛЬНЫЙ путь к папке, где лежит exe-файл (даже если он упакован в один файл)
+            string exePath = Environment.ProcessPath ?? Application.ExecutablePath;
+            string basePath = Path.GetDirectoryName(exePath) ?? AppDomain.CurrentDomain.BaseDirectory;
+
             string spriteFolder = Path.Combine(basePath, "Sprites");
+
+            // Умный поиск (на случай вложенных папок)
+            if (!Directory.Exists(spriteFolder))
+            {
+                var parentDir = Directory.GetParent(basePath.TrimEnd('\\'));
+                if (parentDir != null)
+                {
+                    string parentSpriteFolder = Path.Combine(parentDir.FullName, "Sprites");
+                    if (Directory.Exists(parentSpriteFolder))
+                    {
+                        spriteFolder = parentSpriteFolder;
+                    }
+                }
+            }
+
+            if (!Directory.Exists(spriteFolder))
+            {
+                MessageBox.Show($"Не удалось найти папку Sprites!\nИскал здесь: {spriteFolder}", "Ошибка");
+                return;
+            }
 
             int fw = 32;
             int fh = 32;
