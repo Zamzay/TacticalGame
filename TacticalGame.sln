@@ -1,0 +1,42 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34511.84
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TacticalGame.Core", "TacticalGame.Core\TacticalGame.Core.csproj", "{20DDC49C-BDDE-4BAC-A83C-927F871396FB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TacticalGame.AI", "TacticalGame.AI\TacticalGame.AI.csproj", "{DEB70CE7-5C27-4F9C-B3BA-FDC0E302FEC1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TacticalGame.WinForms", "TacticalGame.WinForms\TacticalGame.WinForms.csproj", "{790DB7FE-824A-4B13-B0C2-0F82E0E9F5E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Элементы решения", "Элементы решения", "{68F07785-DF56-486A-BD50-26C9E4FA24E5}"
+	ProjectSection(SolutionItems) = preProject
+		.gitignore = .gitignore
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{20DDC49C-BDDE-4BAC-A83C-927F871396FB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{20DDC49C-BDDE-4BAC-A83C-927F871396FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{20DDC49C-BDDE-4BAC-A83C-927F871396FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{20DDC49C-BDDE-4BAC-A83C-927F871396FB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DEB70CE7-5C27-4F9C-B3BA-FDC0E302FEC1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DEB70CE7-5C27-4F9C-B3BA-FDC0E302FEC1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DEB70CE7-5C27-4F9C-B3BA-FDC0E302FEC1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DEB70CE7-5C27-4F9C-B3BA-FDC0E302FEC1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{790DB7FE-824A-4B13-B0C2-0F82E0E9F5E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{790DB7FE-824A-4B13-B0C2-0F82E0E9F5E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{790DB7FE-824A-4B13-B0C2-0F82E0E9F5E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{790DB7FE-824A-4B13-B0C2-0F82E0E9F5E8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4D1D1D57-5BF0-4D28-A64D-22E0CE418255}
+	EndGlobalSection
+EndGlobal
