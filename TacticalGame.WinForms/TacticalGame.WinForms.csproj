@@ -31,12 +31,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\TacticalGame.AI\TacticalGame.AI.csproj" />
-    <ProjectReference Include="..\TacticalGame.Core\TacticalGame.Core.csproj" />
+    <Folder Include="Saves\" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Saves\" />
+    <ProjectReference Include="..\GameController\GameController.csproj" />
   </ItemGroup>
 
 </Project>

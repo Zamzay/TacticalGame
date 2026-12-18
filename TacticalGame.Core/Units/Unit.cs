@@ -4,9 +4,9 @@ public abstract class Unit
 {
     public int Id { get; set; }
     public string Name { get; protected set; } = string.Empty;
-    public int MaxHealth { get; protected set; }
+    public int MaxHealth { get; set; }
     public int CurrentHealth { get; set; }
-    public int Damage { get; protected set; }
+    public int Damage { get; set; }
     public int MoveRange { get; protected set; }
     public int AttackRange { get; protected set; }
     public bool IsAreaAttack { get; protected set; } = false;
