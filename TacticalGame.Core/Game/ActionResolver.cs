@@ -7,7 +7,6 @@ public class ActionResolver
 {
     private readonly GameState _state;
 
-    // Событие для UI, чтобы запускать анимацию
     public event Action<Unit>? OnUnitAttacked;
 
     public ActionResolver(GameState state)
@@ -15,7 +14,6 @@ public class ActionResolver
         _state = state;
     }
 
-    // ... (Метод GetAvailableMoves оставляем как был) ...
     public List<(int X, int Y)> GetAvailableMoves(Unit unit)
     {
         var availableMoves = new List<(int, int)>();
@@ -44,7 +42,6 @@ public class ActionResolver
         return availableMoves;
     }
 
-    // ... (Метод TryMoveUnit оставляем как был) ...
     public bool TryMoveUnit(Unit unit, int targetX, int targetY)
     {
         if (unit.HasMoved) return false;
@@ -60,7 +57,6 @@ public class ActionResolver
         return false;
     }
 
-    // НОВЫЙ ИСПРАВЛЕННЫЙ Метод атаки с событием и AoE
     public bool TryAttackUnit(Unit attacker, Unit target)
     {
         if (attacker.HasAttacked) return false;
@@ -115,7 +111,6 @@ public class ActionResolver
             }
         }
 
-        // Вызываем событие для анимации
         OnUnitAttacked?.Invoke(attacker);
         return true;
     }

@@ -23,7 +23,6 @@ public class GameSerializer
     }
 }
 
-// Кастомный конвертер для полиморфных юнитов
 public class UnitJsonConverter : JsonConverter<Unit>
 {
     public override Unit? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)

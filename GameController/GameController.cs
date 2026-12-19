@@ -31,7 +31,6 @@ namespace TacticalGame.WinForms.Controllers
             AvailableMoves.Clear();
         }
 
-        // Выбор юнита или действие по клику
         public bool HandleCellClick(int x, int y)
         {
             if (State.IsGameOver || !State.IsPlayerTurn) return false;
@@ -51,7 +50,6 @@ namespace TacticalGame.WinForms.Controllers
                 return false;
             }
 
-            // Атака
             if (clickedUnit != null && State.EnemyUnits.Contains(clickedUnit))
             {
                 if (ActionResolver.TryAttackUnit(SelectedUnit, clickedUnit))
@@ -62,7 +60,7 @@ namespace TacticalGame.WinForms.Controllers
                     return true;
                 }
             }
-            // Перемещение
+
             else if (AvailableMoves.Contains((x, y)))
             {
                 if (ActionResolver.TryMoveUnit(SelectedUnit, x, y))
@@ -90,7 +88,6 @@ namespace TacticalGame.WinForms.Controllers
             TurnManager.EndTurn();
         }
 
-        // Сохранение/загрузка
         public string SerializeGame() => GameSerializer.Serialize(State.CreateSaveData());
         public void DeserializeGame(string json)
         {

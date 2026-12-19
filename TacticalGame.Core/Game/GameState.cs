@@ -36,7 +36,6 @@ public class GameState
         CurrentRound = 1;
         IsPlayerTurn = true;
 
-        // Отряд игрока
         var pWarrior = new Warrior();
         var pArcher = new Archer();
         var pMage = new Mage();
@@ -46,12 +45,10 @@ public class GameState
         Board.PlaceUnit(pMage, 6, 7);
         PlayerUnits.AddRange(new List<Unit> { pWarrior, pArcher, pMage });
 
-        // Отряд врага (базовые характеристики)
         var eWarrior = new Warrior();
         var eArcher = new Archer();
         var eMage = new Mage();
 
-        // Настройка сложности для врагов
         switch (difficulty)
         {
             case Difficulty.Easy:
@@ -68,7 +65,6 @@ public class GameState
 
             case Difficulty.Normal:
             default:
-                // Оставляем стандартные характеристики
                 break;
         }
 
@@ -84,8 +80,6 @@ public class GameState
     {
         return units.Where(u => u.IsAlive).All(u => u.HasMoved && u.HasAttacked);
     }
-
-    // --- МЕТОДЫ ДЛЯ СОХРАНЕНИЯ ---
 
     public SaveGameState CreateSaveData()
     {

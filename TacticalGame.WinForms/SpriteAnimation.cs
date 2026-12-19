@@ -22,7 +22,6 @@ public class SpriteAnimation
         CurrentFrame = (CurrentFrame + 1) % Frames.Length;
     }
 
-    // Нарезка одной строки из спрайт-листа
     public static Image[] SliceRow(string filePath, int rowIndex, int frameWidth, int frameHeight, int frameCount)
     {
         using var fullImage = Image.FromFile(filePath);

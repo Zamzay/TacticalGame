@@ -66,14 +66,11 @@ namespace TacticalGame.WinForms
 
             if (_isResizing) return;
 
-            // Соотношение сторон окна: ширина / высота
-            // Например, 600 / 720 = 0.8333
             const float aspectRatio = 600f / 720f;
 
             int currentWidth = ClientSize.Width;
             int currentHeight = ClientSize.Height;
 
-            // Если высота слишком мала относительно ширины — подгоняем её
             if (currentWidth > 0 && Math.Abs((float)currentWidth / currentHeight - aspectRatio) > 0.01f)
             {
                 _isResizing = true;
@@ -164,22 +161,18 @@ namespace TacticalGame.WinForms
 
         private void ApplyScaling()
         {
-            // Получаем DPI экрана
             using var g = CreateGraphics();
             float dpiScale = g.DpiX / 96f;
 
-            // Если DPI больше 100%, уменьшаем размеры, чтобы влезло
             float factor = dpiScale > 1.01f ? 1f / dpiScale : 1f;
 
-            // Пересчитываем CellSize (например, при 150% DPI: 75 / 1.5 = 50)
             CellSize = (int)(75 * factor);
 
-            int fieldSize = CellSize * 8;          // размер поля
-            int menuHeight = 24;                   // высота MenuStrip
-            int logHeight = (int)(50 * factor);    // высота лога
-            int buttonHeight = (int)(40 * factor);// высота кнопки
+            int fieldSize = CellSize * 8;
+            int menuHeight = 24;
+            int logHeight = (int)(50 * factor);
+            int buttonHeight = (int)(40 * factor);
 
-            // Позиционируем элементы
             gameFieldBox.Location = new Point(0, menuHeight);
             gameFieldBox.Size = new Size(fieldSize, fieldSize);
 
@@ -189,10 +182,8 @@ namespace TacticalGame.WinForms
             endTurnButton.Location = new Point(0, menuHeight + fieldSize + logHeight);
             endTurnButton.Size = new Size(fieldSize, buttonHeight);
 
-            // Размер формы
             ClientSize = new Size(fieldSize, menuHeight + fieldSize + logHeight + buttonHeight);
 
-            // Убираем лишние элементы, если они остались от дизайнера
             var controlsToRemove = Controls.OfType<Control>()
                 .Where(c => c is NumericUpDown || c.Name == "numericUpDown1")
                 .ToList();
@@ -202,7 +193,6 @@ namespace TacticalGame.WinForms
 
         private void MainForm_Resize(object? sender, EventArgs e)
         {
-            // Пересчитываем CellSize в зависимости от ширины окна
             int fieldWidth = ClientSize.Width;
             if (fieldWidth < 100) return;
 
@@ -371,7 +361,6 @@ namespace TacticalGame.WinForms
                     ? _visualPositions[unit]
                     : new PointF(unit.X * CellSize, unit.Y * CellSize);
 
-                // Подсветка выбранного юнита
                 if (unit == _controller.SelectedUnit)
                 {
                     using var selBrush = new SolidBrush(Color.FromArgb(120, 255, 255, 0));
@@ -386,16 +375,14 @@ namespace TacticalGame.WinForms
                 if (_animations.ContainsKey(animKey))
                     currentImage = _animations[animKey].Frames[_animations[animKey].CurrentFrame];
 
-                // --- Спрайт ---
                 if (currentImage != null)
                 {
-                    int spriteSize = (int)(CellSize * 0.65); // 65% от клетки
+                    int spriteSize = (int)(CellSize * 0.65);
                     int offset = (CellSize - spriteSize) / 2;
                     g.DrawImage(currentImage, pos.X + offset, pos.Y + offset, spriteSize, spriteSize);
                 }
                 else
                 {
-                    // Фоллбэк — цветной кружок
                     Brush brush = unit switch
                     {
                         Warrior => Brushes.DarkRed,
@@ -408,7 +395,6 @@ namespace TacticalGame.WinForms
                     g.FillEllipse(brush, pos.X + offset, pos.Y + offset, circleSize, circleSize);
                 }
 
-                // --- Полоска HP ---
                 int barWidth = (int)(CellSize * 0.6);
                 int barHeight = Math.Max(3, (int)(CellSize * 0.07));
                 int barX = (int)(pos.X + (CellSize - barWidth) / 2f);
@@ -423,7 +409,6 @@ namespace TacticalGame.WinForms
                 );
                 g.DrawRectangle(Pens.Black, barX, barY, barWidth, barHeight);
 
-                // --- Текст HP над полоской ---
                 string hpText = $"{unit.CurrentHealth}/{unit.MaxHealth}";
                 float fontSize = Math.Max(6f, CellSize * 0.1f);
 
@@ -435,7 +420,6 @@ namespace TacticalGame.WinForms
                     float textX = pos.X + (CellSize - textSize.Width) / 2f;
                     float textY = barY - textSize.Height - 2;
 
-                    // Фон под текстом
                     g.FillRectangle(bgBrush, textX - 2, textY - 1, textSize.Width + 4, textSize.Height + 2);
                     g.DrawString(hpText, font, textBrush, textX, textY);
                 }
@@ -553,7 +537,7 @@ namespace TacticalGame.WinForms
 
         private async void endTurnButton_Click(object sender, EventArgs e)
         {
-            if (_isEnemyTurnRunning) return; // Защита от повторного нажатия
+            if (_isEnemyTurnRunning) return;
             if (!_controller.State.IsPlayerTurn || _controller.State.IsGameOver) return;
 
             _controller.EndTurn();
@@ -637,7 +621,7 @@ namespace TacticalGame.WinForms
         {
             _animationTimer?.Stop();
             _moveTimer?.Stop();
-            Application.Exit(); // Завершаем всё приложение
+            Application.Exit();
             base.OnFormClosing(e);
         }
     }

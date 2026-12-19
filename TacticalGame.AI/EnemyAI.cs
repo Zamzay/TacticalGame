@@ -17,13 +17,11 @@ public class EnemyAI
         _difficulty = state.Difficulty;
     }
 
-    // Метод делает один шаг для конкретного врага
     public string TakeTurn(Unit enemy)
     {
         var target = FindNearestTarget(enemy);
         if (target == null) return "None";
 
-        // На лёгком уровне иногда "тупит" — пропускает ход
         if (_difficulty == Difficulty.Easy && Random.Shared.Next(100) < 20)
         {
             return "None";
@@ -51,7 +49,6 @@ public class EnemyAI
     {
         if (_difficulty == Difficulty.Hard)
         {
-            // На сложном — бьём самого слабого (меньше всего HP)
             return _state.PlayerUnits
                 .Where(u => u.IsAlive)
                 .OrderBy(u => u.CurrentHealth)
@@ -59,7 +56,6 @@ public class EnemyAI
         }
         else
         {
-            // По умолчанию — ближайший
             return _state.PlayerUnits
                 .Where(u => u.IsAlive)
                 .OrderBy(u => Math.Abs(u.X - enemy.X) + Math.Abs(u.Y - enemy.Y))
@@ -72,7 +68,6 @@ public class EnemyAI
         var availableMoves = _resolver.GetAvailableMoves(enemy);
         if (!availableMoves.Any()) return;
 
-        // Ищем клетку, которая максимально приблизит нас к цели
         var bestMove = availableMoves
             .OrderBy(m => Math.Abs(m.X - target.X) + Math.Abs(m.Y - target.Y))
             .First();

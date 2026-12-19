@@ -16,8 +16,6 @@ public abstract class Unit
     public bool HasAttacked { get; set; }
 
     public bool IsAlive => CurrentHealth > 0;
-
-    // Метод, который будет реализован по-разному в наследниках
     public abstract int CalculateDamage(Unit target);
 
     public virtual void ResetTurn()

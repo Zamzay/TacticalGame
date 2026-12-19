@@ -10,12 +10,11 @@ public class Mage : Unit
         Damage = 20;
         MoveRange = 2;
         AttackRange = 2;
-        IsAreaAttack = true; // <--- Добавили это
+        IsAreaAttack = true;
     }
 
     public override int CalculateDamage(Unit target)
     {
-        // Маг наносит больше урона, если у цели меньше половины здоровья
         return target.CurrentHealth < target.MaxHealth / 2 ? Damage + 10 : Damage;
     }
 }

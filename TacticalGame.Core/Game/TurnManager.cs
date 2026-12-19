@@ -11,21 +11,18 @@ public class TurnManager
         _state = state;
     }
 
-    // Проверяем, пора ли передать ход
     public void CheckTurnEnd()
     {
         if (_state.IsGameOver) return;
 
         var currentUnits = _state.IsPlayerTurn ? _state.PlayerUnits : _state.EnemyUnits;
 
-        // Если все живые юниты текущей команды сделали ход и атаку
         if (_state.AllUnitsFinished(currentUnits))
         {
             EndTurn();
         }
     }
 
-    // Принудительная смена хода
     public void EndTurn()
     {
         if (_state.IsPlayerTurn)
@@ -40,7 +37,6 @@ public class TurnManager
             _state.Log($"Начался раунд {_state.CurrentRound}.");
         }
 
-        // Сбрасываем флаги действий для новой команды
         var nextUnits = _state.IsPlayerTurn ? _state.PlayerUnits : _state.EnemyUnits;
         foreach (var unit in nextUnits)
         {
